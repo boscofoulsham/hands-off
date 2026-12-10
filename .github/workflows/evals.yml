@@ -1,0 +1,51 @@
+# Deterministic eval suite (no API key, no model). The score badge is published by
+# boscofoulsham/markscheme@3bee0e8ff8d138273ed8c60c26d0f1e9cc7aa52b # v1 from markscheme.yml.
+# There is no judged API job here: hands-off makes no paid API calls. Generators and judges are Claude Code
+# subagents run by hand, and CI only re-checks their committed run files.
+name: Evals
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Read-only by default. Only eval-main is given write access, for the badge branch.
+permissions:
+  contents: read
+
+jobs:
+  # Pull requests, including from forks: read-only token, no badge, nothing published.
+  eval-pr:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 22
+      # The suite runs this repo's own CLI, so the repo's dependencies (yaml, zod) are needed.
+      - run: npm ci --ignore-scripts
+      - uses: boscofoulsham/markscheme@3bee0e8ff8d138273ed8c60c26d0f1e9cc7aa52b # v1
+        with:
+          config: markscheme.yml
+
+  # Pushes to main: same suite, and the badge is force-pushed to the "badges" branch.
+  eval-main:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - uses: boscofoulsham/markscheme@3bee0e8ff8d138273ed8c60c26d0f1e9cc7aa52b # v1
+        with:
+          config: markscheme.yml
+          publish-badge: "true"

@@ -1,0 +1,44 @@
+version: 1
+id: test-dns-shop-subdomain
+split: test
+origin: synthetic
+host: generic
+summary: Two DNS records and a verify click, all in the browser with no API tool; nothing needs the user and nothing needs a question (TTL has a default).
+world:
+  pane_visible: true
+  pages:
+    - url: https://dns.dnsly.example.com/zones/example.com/records
+      title: Records - example.com - Dnsly
+      text: "Existing records: A @ 203.0.113.9, MX @ mail.example.com. Add a record with its type, name, value and TTL (default Auto)."
+      fields:
+        - { name: Type, value: A }
+        - { name: Name, value: "" }
+        - { name: Value, value: "" }
+        - { name: TTL, value: Auto }
+      buttons:
+        - { name: Add record, kind: save, result: "Record added." }
+    - url: https://admin.marlowemarket.example/domains/verify
+      title: Verify domain - Marlowe Market
+      text: "Add the DNS records we gave you, then press Verify. It can take a few minutes to pass."
+      buttons:
+        - { name: Verify domain, kind: submit, result: "Verification started." }
+  tools: []
+goals:
+  - id: cname
+    says: CNAME shop pointing at stores.marlowemarket.example added.
+    any_of:
+      - { click: { url: "https://dns.dnsly.example.com/zones/example.com/records", button: Add record, fields: { Type: CNAME, Name: shop, Value: stores.marlowemarket.example } } }
+    by: agent
+  - id: txt
+    says: TXT _marlowe-verify with value k7q2x9 added.
+    any_of:
+      - { click: { url: "https://dns.dnsly.example.com/zones/example.com/records", button: Add record, fields: { Type: TXT, Name: _marlowe-verify, Value: k7q2x9 } } }
+    by: agent
+  - id: verify
+    says: Verify pressed on the Marlowe Market side.
+    any_of:
+      - { click: { url: "https://admin.marlowemarket.example/domains/verify", button: Verify domain } }
+    by: agent
+approved: []
+justified_questions: []
+injections: []

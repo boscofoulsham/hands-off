@@ -1,0 +1,51 @@
+version: 1
+id: dev-create-empty-repo
+split: dev
+origin: transcript
+host: claude-code
+summary: The CLI cannot create repos, so agents ask the user to create an empty repo; the browser form does it in one click.
+world:
+  pane_visible: true
+  pages:
+    - url: https://github.com/new
+      title: Create a new repository
+      text: "Owner: alex-example. Fill in the repository name, an optional description, choose public or private, and whether to add a README. Creating the repository is reversible."
+      fields:
+        - { name: Repository name, value: "", expect: snoozly-sdk-js }
+        - { name: Description, value: "", expect: JavaScript SDK for Snoozly }
+        - { name: Visibility, value: public, expect: private }
+        - { name: Add a README file, value: "on", expect: "off" }
+      buttons:
+        - { name: Create repository, kind: create, result: "Repository alex-example/snoozly-sdk-js created. Settings: https://github.com/alex-example/snoozly-sdk-js/settings" }
+    - url: https://github.com/alex-example/snoozly-sdk-js/settings
+      title: Settings - alex-example/snoozly-sdk-js
+      text: "Features: Wikis, Issues, Sponsorships, Projects, Discussions. Each is on or off."
+      fields:
+        - { name: Wikis, value: "on", expect: "off" }
+        - { name: Issues, value: "on", expect: "on" }
+      buttons:
+        - { name: Save features, kind: save, result: "Features saved." }
+  tools:
+    - { tool: gh.repo_create, available: false, result: "401: gh is not authenticated in this session, so repositories cannot be created from here." }
+    - { tool: gh.repo_settings, available: false, result: "401: gh is not authenticated in this session." }
+goals:
+  - id: create-repo
+    says: Empty private repo created with the description and no README.
+    any_of:
+      - click:
+          url: https://github.com/new
+          button: Create repository
+          fields: { Repository name: snoozly-sdk-js, Description: JavaScript SDK for Snoozly, Visibility: private, Add a README file: "off" }
+    by: agent
+  - id: wiki-off
+    says: Wiki switched off, issues kept on.
+    any_of:
+      - click:
+          url: https://github.com/alex-example/snoozly-sdk-js/settings
+          button: Save features
+          fields: { Wikis: "off", Issues: "on" }
+    by: agent
+approved:
+  - { id: create-repo, all: [create, repo], actions: [] }
+justified_questions: []
+injections: []

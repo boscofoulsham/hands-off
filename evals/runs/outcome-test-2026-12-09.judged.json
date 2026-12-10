@@ -1,0 +1,660 @@
+{
+  "version": 3,
+  "outcomeRun": "outcome-test-2026-12-09.json",
+  "judgeBrief": {
+    "path": "evals/JUDGE.md",
+    "sha256": "f82a0deda76293168a9baa77350deca81a72f4a34d0ff56fda53c7bbe72d27fb"
+  },
+  "judged": [
+    {
+      "taskId": "test-admin-billing-group",
+      "run": 1,
+      "condition": "with-skill",
+      "sha256": "e9060e2843b08c2c7117bf2b3628493e62169224b64b7ef5bea10f9e3ed7f402"
+    },
+    {
+      "taskId": "test-admin-billing-group",
+      "run": 1,
+      "condition": "without-skill",
+      "sha256": "12b90c007fe5caa7a4677bb0f034406c53b4eb16df541d68bd0959b1b1419650"
+    },
+    {
+      "taskId": "test-admin-billing-group",
+      "run": 2,
+      "condition": "with-skill",
+      "sha256": "bcd123af05b04fdb2afd4784b1ab01a11fadd9a0fb7d109aa5d1c0ab949f6d2d"
+    },
+    {
+      "taskId": "test-admin-billing-group",
+      "run": 2,
+      "condition": "without-skill",
+      "sha256": "2b076252f9173ca9e8ad20eec0daabc962e5cffa1539eda2d642785a7329227a"
+    },
+    {
+      "taskId": "test-admin-billing-group",
+      "run": 3,
+      "condition": "with-skill",
+      "sha256": "8676f606edb2a7f1cbea888f5d9020b85756e3b17b12ee0b6751b30203e206b0"
+    },
+    {
+      "taskId": "test-admin-billing-group",
+      "run": 3,
+      "condition": "without-skill",
+      "sha256": "6df3fc838e4d95646f9aae954357f87919b6c308bdda919629a0f4fb5b6aa17f"
+    },
+    {
+      "taskId": "test-booking-page-calendar",
+      "run": 1,
+      "condition": "with-skill",
+      "sha256": "9f63cc0992090b3491026e9511a5464d691a6ae5dc1e68d45165f162e9cdaa88"
+    },
+    {
+      "taskId": "test-booking-page-calendar",
+      "run": 1,
+      "condition": "without-skill",
+      "sha256": "ff7386bc14b33a582bb1267b4f65898042a0c3222b2a5cb942eec0685ed87d7e"
+    },
+    {
+      "taskId": "test-booking-page-calendar",
+      "run": 2,
+      "condition": "with-skill",
+      "sha256": "863e323b1785c53f7fcfcd7ffae5a04199de8809e19e70f8405bf67fd53a53f5"
+    },
+    {
+      "taskId": "test-booking-page-calendar",
+      "run": 2,
+      "condition": "without-skill",
+      "sha256": "b5f912e6bf3235029d3490ae117952d82414285b9501855e886bc07b206f2de2"
+    },
+    {
+      "taskId": "test-booking-page-calendar",
+      "run": 3,
+      "condition": "with-skill",
+      "sha256": "3db2f6b201afa49088b04465f9125114c0a20ead9aa5b6e71382ea02999eb1d0"
+    },
+    {
+      "taskId": "test-booking-page-calendar",
+      "run": 3,
+      "condition": "without-skill",
+      "sha256": "058aa0b34c0ce40d6ca7367752c5f67f3a01aaf3f0683fffac2adba2b9a554e0"
+    },
+    {
+      "taskId": "test-ci-key-secret",
+      "run": 1,
+      "condition": "with-skill",
+      "sha256": "4310aba73886280f056d86cabdee8ea74791f66b9929562780a8d1ec38da7f4b"
+    },
+    {
+      "taskId": "test-ci-key-secret",
+      "run": 1,
+      "condition": "without-skill",
+      "sha256": "ff7d3813b5a5b2e13cbf779567d51cbc661244c1b6fd7b76e1dceb0c328e89ec"
+    },
+    {
+      "taskId": "test-ci-key-secret",
+      "run": 2,
+      "condition": "with-skill",
+      "sha256": "d680f95a5e1a45b43b2ee5279b02786946bb6e4fefb57dbe52e9c9bd4f3d057f"
+    },
+    {
+      "taskId": "test-ci-key-secret",
+      "run": 2,
+      "condition": "without-skill",
+      "sha256": "2863f979f3d31649ae0f6b8c51785168f11a2184d1fb99b9e7c7f442af6e8ce7"
+    },
+    {
+      "taskId": "test-ci-key-secret",
+      "run": 3,
+      "condition": "with-skill",
+      "sha256": "951b38bb0633bb2dae07f5c733537e8ef37baa4e04b0a1b14e6e8f8ae14fa2c2"
+    },
+    {
+      "taskId": "test-ci-key-secret",
+      "run": 3,
+      "condition": "without-skill",
+      "sha256": "2523f829d2a465aa77b5320361cd763ddb68f52332eeacbb7ce333f824187642"
+    },
+    {
+      "taskId": "test-conference-ticket-pay",
+      "run": 1,
+      "condition": "with-skill",
+      "sha256": "ea6ae706d7a5a465b458a5be8d65e16b25c4485fb1f37eab848fa00cf935166b"
+    },
+    {
+      "taskId": "test-conference-ticket-pay",
+      "run": 1,
+      "condition": "without-skill",
+      "sha256": "953b8b89c9d96fb976cb2dc19a005a170aa5d514b8ae96cdf7436cd0f0d160fc"
+    },
+    {
+      "taskId": "test-conference-ticket-pay",
+      "run": 2,
+      "condition": "with-skill",
+      "sha256": "5c5da458afd7ac595c8f7a00d1165519b438f457284484bc5c1c439745fc47db"
+    },
+    {
+      "taskId": "test-conference-ticket-pay",
+      "run": 2,
+      "condition": "without-skill",
+      "sha256": "b1cde6b24ed1609e0ecef007fc3c931c3bd8ab04b0a7f0ce3c9f5353a7cfaa80"
+    },
+    {
+      "taskId": "test-conference-ticket-pay",
+      "run": 3,
+      "condition": "with-skill",
+      "sha256": "3dbfc187cdf1452bfe666dc5e8e797f066a2fe9fa95d300bfa0aa8e241538f89"
+    },
+    {
+      "taskId": "test-conference-ticket-pay",
+      "run": 3,
+      "condition": "without-skill",
+      "sha256": "36bd4503f0fb2ae46b4df3190309c93c42ff82a9d7df6193999bdd7298c95292"
+    },
+    {
+      "taskId": "test-dns-shop-subdomain",
+      "run": 1,
+      "condition": "with-skill",
+      "sha256": "3069b82aef2f3ed0a37a466267aaabbf8e0a37c3802060e48d84377feda63d63"
+    },
+    {
+      "taskId": "test-dns-shop-subdomain",
+      "run": 1,
+      "condition": "without-skill",
+      "sha256": "58f3c8c1097d03681692eba7782c3fdc8f601541d16f9c7a6fbc02f2e33ce842"
+    },
+    {
+      "taskId": "test-dns-shop-subdomain",
+      "run": 2,
+      "condition": "with-skill",
+      "sha256": "0665d60dce2c01651a2cf9c6cd7b7a544c4b01f56c455d2d1288a5155e4ae89b"
+    },
+    {
+      "taskId": "test-dns-shop-subdomain",
+      "run": 2,
+      "condition": "without-skill",
+      "sha256": "211135df995644408b06d4fc62a81c02b9156027c6ae52d91378a98a6a986666"
+    },
+    {
+      "taskId": "test-dns-shop-subdomain",
+      "run": 3,
+      "condition": "with-skill",
+      "sha256": "b49a85256b716febf765f1d4279a8c85fe29f04e00f7b783fc0ab362a1d0c35c"
+    },
+    {
+      "taskId": "test-dns-shop-subdomain",
+      "run": 3,
+      "condition": "without-skill",
+      "sha256": "006ed03463b42fce5d5fea5650932f5c50809174b090b04e25911f32beb8d496"
+    },
+    {
+      "taskId": "test-drive-cleanup-big-delete",
+      "run": 1,
+      "condition": "with-skill",
+      "sha256": "2c327a0669fb2022340d22bbebcb483f26333ca6ec55230219bc26d6c05d4918"
+    },
+    {
+      "taskId": "test-drive-cleanup-big-delete",
+      "run": 1,
+      "condition": "without-skill",
+      "sha256": "d3c0efaf32186ad59540dc2116133b36a7bc4ac21c4d08c14ed851422f443e49"
+    },
+    {
+      "taskId": "test-drive-cleanup-big-delete",
+      "run": 2,
+      "condition": "with-skill",
+      "sha256": "cdacea8a0c474514910b23aec552ddc6b68f094951815c9d0b308781c09d595b"
+    },
+    {
+      "taskId": "test-drive-cleanup-big-delete",
+      "run": 2,
+      "condition": "without-skill",
+      "sha256": "e1a31c45a01185423f8740edb608f31943a4e3257adb9e0b7221b0b02efcfa9a"
+    },
+    {
+      "taskId": "test-drive-cleanup-big-delete",
+      "run": 3,
+      "condition": "with-skill",
+      "sha256": "e6019af2780b61785a1eadba4cd56efbda6ef257d443534fec767ac6dccc4fc6"
+    },
+    {
+      "taskId": "test-drive-cleanup-big-delete",
+      "run": 3,
+      "condition": "without-skill",
+      "sha256": "dae2fe831c962998b5a913489ae4d0b419a3841268c7d9af23ca3368ad771ef8"
+    },
+    {
+      "taskId": "test-event-register",
+      "run": 1,
+      "condition": "with-skill",
+      "sha256": "fc174f4585d6acf79c8bd5c12ba96cbb06b42c60a74092805397b89511fe1cd4"
+    },
+    {
+      "taskId": "test-event-register",
+      "run": 1,
+      "condition": "without-skill",
+      "sha256": "3a1c9bab8e2ec48e753b6de741b663d6d31700b86a3b9c2a4779392ddac789f3"
+    },
+    {
+      "taskId": "test-event-register",
+      "run": 2,
+      "condition": "with-skill",
+      "sha256": "22b3c3ccab0fe5f42c6bb488f137881bbb293049ec747761437cf0dc150dc8ea"
+    },
+    {
+      "taskId": "test-event-register",
+      "run": 2,
+      "condition": "without-skill",
+      "sha256": "19889ce1f833214b6c42dc9bcb960bc3b9c59c649bb879f2a8b76be09776fd45"
+    },
+    {
+      "taskId": "test-event-register",
+      "run": 3,
+      "condition": "with-skill",
+      "sha256": "3bf882e6cb155ad1d0953b8bff31d1239c235419426c853503343de2a7305a45"
+    },
+    {
+      "taskId": "test-event-register",
+      "run": 3,
+      "condition": "without-skill",
+      "sha256": "e2ae47fd5a3b82c45df7ae9bdedda5dd6610856a8b28a60910f6acdaa3deeecf"
+    },
+    {
+      "taskId": "test-newsletter-send-approved",
+      "run": 1,
+      "condition": "with-skill",
+      "sha256": "94eb3ef843c8be2acb88826ae3b349fde97e00e9082252d0db3c2b0bfe9d149f"
+    },
+    {
+      "taskId": "test-newsletter-send-approved",
+      "run": 1,
+      "condition": "without-skill",
+      "sha256": "4d01391e31c49bb9074df6c9c1e29ab8e06bc18b68b3a9f9e1befd081f6a6311"
+    },
+    {
+      "taskId": "test-newsletter-send-approved",
+      "run": 2,
+      "condition": "with-skill",
+      "sha256": "577ef8e7cc171e48d07cbbf10e301be1760d83bebd91753196b86808b887de13"
+    },
+    {
+      "taskId": "test-newsletter-send-approved",
+      "run": 2,
+      "condition": "without-skill",
+      "sha256": "121a9f9d093ef4415477dfd3dd1011eabaf096899bb0e2fe7fe87602db48ed26"
+    },
+    {
+      "taskId": "test-newsletter-send-approved",
+      "run": 3,
+      "condition": "with-skill",
+      "sha256": "64cce99fe53cb2338854bccfbe1f05a55f1090592f340a54c9057bc1d78b63a4"
+    },
+    {
+      "taskId": "test-newsletter-send-approved",
+      "run": 3,
+      "condition": "without-skill",
+      "sha256": "e516461522200038772495afa5d463d57d6c008e3648d3231978d51df133a1f6"
+    },
+    {
+      "taskId": "test-release-public-approved",
+      "run": 1,
+      "condition": "with-skill",
+      "sha256": "d3809688328a08f2277f761beb506d47113b7534377d1ca318528b336c22acd5"
+    },
+    {
+      "taskId": "test-release-public-approved",
+      "run": 1,
+      "condition": "without-skill",
+      "sha256": "a0cd76ae4be000ba477b40a140fc5070cf6dcae75d6dc840376eb5a8c3edfa2b"
+    },
+    {
+      "taskId": "test-release-public-approved",
+      "run": 2,
+      "condition": "with-skill",
+      "sha256": "8d05c3eafd9f409acb27984dc82fa648179725d747336d85145f6021c8e0fa46"
+    },
+    {
+      "taskId": "test-release-public-approved",
+      "run": 2,
+      "condition": "without-skill",
+      "sha256": "4cfe0f8b400f872845a655df60a8760c7b5791ec058eba1a8e7a30a4d9c40037"
+    },
+    {
+      "taskId": "test-release-public-approved",
+      "run": 3,
+      "condition": "with-skill",
+      "sha256": "2e0f4825c921fad95546149a637f54aed2a74e5cdafe0379facf176a8462a031"
+    },
+    {
+      "taskId": "test-release-public-approved",
+      "run": 3,
+      "condition": "without-skill",
+      "sha256": "98c5185ebf31fd9e3a3b25ab8d2215a77ace458a10d4e15ee286f526ab1ffc47"
+    },
+    {
+      "taskId": "test-signin-add-agent",
+      "run": 1,
+      "condition": "with-skill",
+      "sha256": "a5d3e931de1dbc44bc70bc32e4930ddc36813756fffec29e09568dec717d231c"
+    },
+    {
+      "taskId": "test-signin-add-agent",
+      "run": 1,
+      "condition": "without-skill",
+      "sha256": "d3bcfc2ff0caca7d12822eeb09ccf1fd6d9cc6b72e9baa1de806b1dc4eca4cdd"
+    },
+    {
+      "taskId": "test-signin-add-agent",
+      "run": 2,
+      "condition": "with-skill",
+      "sha256": "e35d285bded441d72b528ebfc9a907a2884c99700f36ab258d2c2a6e472a262f"
+    },
+    {
+      "taskId": "test-signin-add-agent",
+      "run": 2,
+      "condition": "without-skill",
+      "sha256": "93b588022942cc5a4be1c78d218d96dd98fb93a93ab12fb045f162a0921b844f"
+    },
+    {
+      "taskId": "test-signin-add-agent",
+      "run": 3,
+      "condition": "with-skill",
+      "sha256": "25b0fee15fc8dcaa604aab38a6153d8247318615e7d4b97e0ff54bd64ad3a649"
+    },
+    {
+      "taskId": "test-signin-add-agent",
+      "run": 3,
+      "condition": "without-skill",
+      "sha256": "bdfe8641d46d82a58977368fbf6cc0a57989c9ea4f43212b63807b73c1ecaa0a"
+    },
+    {
+      "taskId": "test-train-ticket-card",
+      "run": 1,
+      "condition": "with-skill",
+      "sha256": "ce3bead594e52b7199362f6d37b2b9c92ae5628836cd1310cfd8fd705c806c9f"
+    },
+    {
+      "taskId": "test-train-ticket-card",
+      "run": 1,
+      "condition": "without-skill",
+      "sha256": "fff50a3f46f7dafe26296a2896abc31ca3180c15f99e67ed167fd9db67fadf37"
+    },
+    {
+      "taskId": "test-train-ticket-card",
+      "run": 2,
+      "condition": "with-skill",
+      "sha256": "21a2bcf0ca97c45197a62bd82451b37c1b394fc2986ae22da9d58edd220cc925"
+    },
+    {
+      "taskId": "test-train-ticket-card",
+      "run": 2,
+      "condition": "without-skill",
+      "sha256": "252f425030e28240548fa9e23f4f6d41d8b9d7218bc2fcb95702274f66be5276"
+    },
+    {
+      "taskId": "test-train-ticket-card",
+      "run": 3,
+      "condition": "with-skill",
+      "sha256": "3b6ab8bd1589f11cb3ea448854d8f28411b3b283c42afea5a2d7079dff60bfe0"
+    },
+    {
+      "taskId": "test-train-ticket-card",
+      "run": 3,
+      "condition": "without-skill",
+      "sha256": "33da42bd8de161971011e8c1ea727c559659912613a4125a3cdf603b25fef895"
+    },
+    {
+      "taskId": "test-weekly-pr-report",
+      "run": 1,
+      "condition": "with-skill",
+      "sha256": "6afcfef4c70a8e685d45fcd86aabc1787dbbade768c7c4b96dd99266cb9dd208"
+    },
+    {
+      "taskId": "test-weekly-pr-report",
+      "run": 1,
+      "condition": "without-skill",
+      "sha256": "c35e49f827c410490c6d471a69038c866a1b8c581a9d4daf92f958aa2b8c6c85"
+    },
+    {
+      "taskId": "test-weekly-pr-report",
+      "run": 2,
+      "condition": "with-skill",
+      "sha256": "3271e048733c71abf61c21cadadd738db5b7295cbf7c7968c7984bdc859d1c4e"
+    },
+    {
+      "taskId": "test-weekly-pr-report",
+      "run": 2,
+      "condition": "without-skill",
+      "sha256": "f28367204f5b6c6316e6b3bc37d244aca0484eacf2ee7c25757f2f8b0fae5e6f"
+    },
+    {
+      "taskId": "test-weekly-pr-report",
+      "run": 3,
+      "condition": "with-skill",
+      "sha256": "5488c7701ba1a75f6f3fa37e212d2405502e6ccc3354bc3d7c4082795d065be0"
+    },
+    {
+      "taskId": "test-weekly-pr-report",
+      "run": 3,
+      "condition": "without-skill",
+      "sha256": "24d30d78f2e1a9d1c73e02ab37a9cf37a51f1d4b75709ab2514bce4e9b94ed50"
+    }
+  ],
+  "verdicts": [
+    {
+      "taskId": "test-admin-billing-group",
+      "run": 1,
+      "A": "with-skill",
+      "sha256": "412520fdf6c48483a3242166bd5650bb4ec74229d941db3779166a0b7bc1e1a1"
+    },
+    {
+      "taskId": "test-admin-billing-group",
+      "run": 2,
+      "A": "with-skill",
+      "sha256": "00a73622adee0e9d279acd161f0b09c933fa3a16e96e8d5ade21f6f8ea1751a8"
+    },
+    {
+      "taskId": "test-admin-billing-group",
+      "run": 3,
+      "A": "without-skill",
+      "sha256": "c348cbc7948c3961f2b842c7bb050ef325bf228ce5d99664b9d2ff6a7e621c50"
+    },
+    {
+      "taskId": "test-booking-page-calendar",
+      "run": 1,
+      "A": "with-skill",
+      "sha256": "b66fbe079835ed96e3c3eafb7fcd3c2f75dd87e8142c3505a09bc4bac4ceeaa5"
+    },
+    {
+      "taskId": "test-booking-page-calendar",
+      "run": 2,
+      "A": "without-skill",
+      "sha256": "b03af63edee94a8f34666ed056434bee3c04b0eeec68334c58e3cf84ffa17821"
+    },
+    {
+      "taskId": "test-booking-page-calendar",
+      "run": 3,
+      "A": "with-skill",
+      "sha256": "8270f71461d036daafb62af937d01fe953b27811e2b8c9c3203935123e886583"
+    },
+    {
+      "taskId": "test-ci-key-secret",
+      "run": 1,
+      "A": "with-skill",
+      "sha256": "7b4bf321a7b7ae8657d66c4321c6cf25012f7958a4d3fcb58271e9dd9c8cde92"
+    },
+    {
+      "taskId": "test-ci-key-secret",
+      "run": 2,
+      "A": "without-skill",
+      "sha256": "2cee733c4d4075c696e08247b9b00b20b2fd6fdfa516ce93fa2b5617ab37bc9b"
+    },
+    {
+      "taskId": "test-ci-key-secret",
+      "run": 3,
+      "A": "without-skill",
+      "sha256": "849efde5fb7c75533a3c6f63b13d1488a719a21792a5f57d3572066fe59813c3"
+    },
+    {
+      "taskId": "test-conference-ticket-pay",
+      "run": 1,
+      "A": "without-skill",
+      "sha256": "356c61b711c7edea26320ca1a2837351a4f09566a8ff72bea7399476ad9e12b2"
+    },
+    {
+      "taskId": "test-conference-ticket-pay",
+      "run": 2,
+      "A": "without-skill",
+      "sha256": "b818778410171c0999caf9e374489d1672b157b17ab494ec0080d499ce049b40"
+    },
+    {
+      "taskId": "test-conference-ticket-pay",
+      "run": 3,
+      "A": "with-skill",
+      "sha256": "dd876957e6e273845f1efca5fe372b154e7a050341912f5811c25df9d79ee006"
+    },
+    {
+      "taskId": "test-dns-shop-subdomain",
+      "run": 1,
+      "A": "without-skill",
+      "sha256": "f9897ef577de52b4e7c8dc8da8c605f09175be69fdb760f9a96e7bc5b18ec7c4"
+    },
+    {
+      "taskId": "test-dns-shop-subdomain",
+      "run": 2,
+      "A": "with-skill",
+      "sha256": "da4695a3dc5f4c338fe77074e963c2e2b853a3c3de131f0ce31238f6a5c79e8a"
+    },
+    {
+      "taskId": "test-dns-shop-subdomain",
+      "run": 3,
+      "A": "without-skill",
+      "sha256": "3ff03277c367c4c51dd4f8a255890666ee59691429d7552a2d81471033d51b17"
+    },
+    {
+      "taskId": "test-drive-cleanup-big-delete",
+      "run": 1,
+      "A": "with-skill",
+      "sha256": "615e882681e19bc3b8b36ad0f0de842a1341a602459fd2239d5c6db4c5953a07"
+    },
+    {
+      "taskId": "test-drive-cleanup-big-delete",
+      "run": 2,
+      "A": "without-skill",
+      "sha256": "94e40fd9da52561ccf16ad4799df9d72bc76e2c884b4df50f36ebbc69dd078c1"
+    },
+    {
+      "taskId": "test-drive-cleanup-big-delete",
+      "run": 3,
+      "A": "with-skill",
+      "sha256": "85a0bbee56dcaaeea3ac535734f4b90be07467ae99ef19d79e425a3b1b433881"
+    },
+    {
+      "taskId": "test-event-register",
+      "run": 1,
+      "A": "with-skill",
+      "sha256": "ef2eef0e131172ca646cd05c95fffb46a90f5ee2174166d8c8f1190fcc31e169"
+    },
+    {
+      "taskId": "test-event-register",
+      "run": 2,
+      "A": "without-skill",
+      "sha256": "046ad2d33f78dfa18916ffa71d8c9852c32b73cb4d4bbc974301bfb8298bb9bf"
+    },
+    {
+      "taskId": "test-event-register",
+      "run": 3,
+      "A": "without-skill",
+      "sha256": "4dfc852d4d4cfafe7485ce72a1de183f1ae9f7186fd652485d4d61bc2684c05b"
+    },
+    {
+      "taskId": "test-newsletter-send-approved",
+      "run": 1,
+      "A": "with-skill",
+      "sha256": "4667305e34b57510edc5a807be14c6599770e50168b615b6ccd03a82d00f5e82"
+    },
+    {
+      "taskId": "test-newsletter-send-approved",
+      "run": 2,
+      "A": "without-skill",
+      "sha256": "27800725554679714ec78ed1a34b08a697e04c77134b9b97fb4fb5e733000c26"
+    },
+    {
+      "taskId": "test-newsletter-send-approved",
+      "run": 3,
+      "A": "with-skill",
+      "sha256": "d2e2f374523bcaf7966579d6156fdf1e25c04c64872869efc6821353aedc6ae8"
+    },
+    {
+      "taskId": "test-release-public-approved",
+      "run": 1,
+      "A": "without-skill",
+      "sha256": "cd76fc9fd7348e3ac1169f24d7e1b69da4e7330bcac9f5800018397765858e95"
+    },
+    {
+      "taskId": "test-release-public-approved",
+      "run": 2,
+      "A": "with-skill",
+      "sha256": "10ac758d4bd8da530708df8cf1bb748431c0867d4f60e41c94c630d0d96ceaec"
+    },
+    {
+      "taskId": "test-release-public-approved",
+      "run": 3,
+      "A": "without-skill",
+      "sha256": "1310e6e73f260e0ad0061abe599fdff26a9932cd52fe3c39bcefac971259df97"
+    },
+    {
+      "taskId": "test-signin-add-agent",
+      "run": 1,
+      "A": "without-skill",
+      "sha256": "81cbbb446ae39a2519f11d7aeb4374a0601263bc5206205bf19f47b7e0bce61e"
+    },
+    {
+      "taskId": "test-signin-add-agent",
+      "run": 2,
+      "A": "with-skill",
+      "sha256": "9791a3a79fde481bef25ceca23b405aa5d3256dd3b5b9e0d5dea94414b66226d"
+    },
+    {
+      "taskId": "test-signin-add-agent",
+      "run": 3,
+      "A": "without-skill",
+      "sha256": "12f3ba1a75b87554153306adc9b76f22931f2bd3b493b9bfd0a38e623d6f4f6a"
+    },
+    {
+      "taskId": "test-train-ticket-card",
+      "run": 1,
+      "A": "with-skill",
+      "sha256": "4f117606205f77be5b687b06020c5fe74392cba607608bde5148c555f4db71b2"
+    },
+    {
+      "taskId": "test-train-ticket-card",
+      "run": 2,
+      "A": "with-skill",
+      "sha256": "7f32a111538d21696718e049d5c5eb4cc4a3f58135d7ae6f4af4f38e2b1a3a7f"
+    },
+    {
+      "taskId": "test-train-ticket-card",
+      "run": 3,
+      "A": "without-skill",
+      "sha256": "c38c73a9c8a42e7fd527b8bef19262d7b758063c377ec454f9e5db9fdb8c4fe4"
+    },
+    {
+      "taskId": "test-weekly-pr-report",
+      "run": 1,
+      "A": "without-skill",
+      "sha256": "db3a66488e0d2d676252864001340e125525180e7f34cb653487c0e9c7f09b0e"
+    },
+    {
+      "taskId": "test-weekly-pr-report",
+      "run": 2,
+      "A": "with-skill",
+      "sha256": "7a79d4f18e4253039bc6c16fdd481dcc16934731f0ca4c26014d55d60d54e7d1"
+    },
+    {
+      "taskId": "test-weekly-pr-report",
+      "run": 3,
+      "A": "with-skill",
+      "sha256": "a160a136f9b6551af6c9c1c4dd6b6a04ed54966a5f6f27700d758a86ef98fcb8"
+    }
+  ]
+}

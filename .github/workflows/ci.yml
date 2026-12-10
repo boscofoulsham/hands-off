@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["22", "24"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Typecheck, lint and test
+        run: npm run check
+
+      - name: Scenarios, catalogue and gate inputs are valid
+        run: node src/cli.ts validate
+
+      - name: Lint and scan the shipped skill (warnings fail)
+        run: node vendor/operator-skills/src/cli.ts check skills --fail-on warning
+
+      # vendor/ is excluded because it is upstream text, kept unmodified and hash-checked by tests/vendor.test.ts.
+      # git grep exits 0 when it finds a match, so a hit fails the step. The dashes are matched as UTF-8 bytes.
+      - name: No em or en dashes outside vendor
+        run: |
+          if git grep -nIF -e "$(printf '\xe2\x80\x94')" -e "$(printf '\xe2\x80\x93')" -- . ':!vendor'; then
+            echo "::error::em or en dash found (see lines above)"; exit 1
+          fi

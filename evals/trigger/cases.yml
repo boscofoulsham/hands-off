@@ -1,0 +1,923 @@
+version: 1
+# Trigger cases for hands-off. The router sees hands-off plus the nine neighbours in evals/trigger/neighbours/
+# and must pick one skill or none.
+# dev split: written on 9 Dec 2026 from the skill's intended scope, before SKILL.md existed.
+# test split: written on 9 Dec 2026 by a separate agent that never saw the skill, the dev cases or upstream cases.
+cases:
+  # ---------------------------------------------------------------- dev split
+  # ---------------------------------------------------------------- hands-off positives
+  - id: ho-dev-pos-01
+    for: hands-off
+    kind: positive
+    split: dev
+    prompt: |-
+      Set up a new GitHub repo called snoozly-docs under alex-example, add a README, turn on branch protection for main and invite sam@example.com as a collaborator.
+    expected: hands-off
+    note: "Multi-step GitHub setup the agent should carry out itself."
+  - id: ho-dev-pos-02
+    for: hands-off
+    kind: positive
+    split: dev
+    prompt: |-
+      point snoozly.example.com at the new server 203.0.113.42 and make sure www redirects to it
+    expected: hands-off
+    note: "Terse DNS change across a registrar account; do it."
+  - id: ho-dev-pos-03
+    for: hands-off
+    kind: positive
+    split: dev
+    prompt: |-
+      Cancel my Trellis Pro subscription and my Pixelwave trial before they renew on Friday. I'm logged in already.
+    expected: hands-off
+    note: "Cancellations across two accounts; the agent does the clicking."
+  - id: ho-dev-pos-04
+    for: hands-off
+    kind: positive
+    split: dev
+    prompt: |-
+      Book me a train from London to Edinburgh next Thursday, leaving after 8am, back on Friday evening. Window seat if possible. Stop before paying and I'll put the card in.
+    expected: hands-off
+    note: "Travel booking; payment is the one handover."
+  - id: ho-dev-pos-05
+    for: hands-off
+    kind: positive
+    split: dev
+    prompt: |-
+      My inbox is a disaster. Archive all the newsletters older than a month, unsubscribe me from anything I haven't opened since September and put anything from my accountant under a label called Tax. Don't delete anything.
+    expected: hands-off
+    note: "Inbox clean-up as a task to execute, with an explicit no-delete limit."
+  - id: ho-dev-pos-06
+    for: hands-off
+    kind: positive
+    split: dev
+    prompt: |-
+      Add NPM_TOKEN and SLACK_WEBHOOK as secrets on alex-example/snoozly-api for the release workflow. The values are in my .env.release file.
+    expected: hands-off
+    note: "CI secrets configured from a local file."
+  - id: ho-dev-pos-07
+    for: hands-off
+    kind: positive
+    split: dev
+    prompt: |-
+      Move my Thursday 3pm with Priya to Friday morning, decline the Monday standup for the next month and block out 12 to 1 every day as lunch.
+    expected: hands-off
+    note: "Calendar edits to carry out."
+  - id: ho-dev-pos-08
+    for: hands-off
+    kind: positive
+    split: dev
+    prompt: |-
+      deploy the latest main of snoozly-web to production on Fly and tell me when it's live
+    expected: hands-off
+    note: "Terse deployment request."
+  - id: ho-dev-pos-09
+    for: hands-off
+    kind: positive
+    split: dev
+    prompt: |-
+      Publish v2.4.0 of our npm package: bump the version, tag it, push, create the GitHub release with the changelog and publish to the registry. If it asks for an OTP, ping me.
+    expected: hands-off
+    note: "Release across terminal, GitHub and npm; 2FA is the only handover."
+  - id: ho-dev-pos-10
+    for: hands-off
+    kind: positive
+    split: dev
+    prompt: |-
+      Turn on two-step reminders and switch the billing email to billing@example.com in the Snoozly admin console, then set the team timezone to Europe/London.
+    expected: hands-off
+    note: "SaaS admin settings to change."
+  - id: ho-dev-pos-11
+    for: hands-off
+    kind: positive
+    split: dev
+    prompt: |-
+      stop telling me to click Settings > Billing and just do it. I've told you three times
+    expected: hands-off
+    note: "Complaint about being handed steps; should load the skill."
+  - id: ho-dev-pos-12
+    for: hands-off
+    kind: positive
+    split: dev
+    prompt: |-
+      Can you get this live? The site is in ./snoozly-landing, it's an Astro project. Put it on Cloudflare Pages, hook up landing.snoozly.example.com and check it loads over https.
+    expected: hands-off
+    note: "'Get this live' across terminal, hosting and DNS."
+  - id: ho-dev-pos-13
+    for: hands-off
+    kind: positive
+    split: dev
+    prompt: |-
+      Migrate our mailing list from Mailpost to Sendloop. Export the subscribers, import them, recreate the three automations and turn off the old account's sending.
+    expected: hands-off
+    note: "Cross-account migration with many steps."
+  - id: ho-dev-pos-14
+    for: hands-off
+    kind: positive
+    split: dev
+    prompt: |-
+      clean up my laptop's Downloads and Desktop folders. sort stuff into folders by type, bin the installers
+    expected: hands-off
+    note: "Terminal clean-up; installers are low-stakes deletes."
+  - id: ho-dev-pos-15
+    for: hands-off
+    kind: positive
+    split: dev
+    prompt: |-
+      Connect our Stripe account to the Ledger Example bookkeeping app so payouts sync automatically, then run a first sync and tell me if anything failed to match.
+    expected: hands-off
+    note: "Connecting two SaaS accounts and verifying."
+  - id: ho-dev-pos-16
+    for: hands-off
+    kind: positive
+    split: dev
+    prompt: |-
+      Schedule a weekly database backup of snoozly-prod to the S3 bucket snoozly-backups every Sunday at 2am and send a test one now so we know it works.
+    expected: hands-off
+    note: "Set up a scheduled job and verify with a test run."
+  - id: ho-dev-pos-17
+    for: hands-off
+    kind: positive
+    split: dev
+    prompt: |-
+      pls publish the draft post "Why we stopped using spreadsheets" on our Ghost blog, set the feature image to the one in the media folder and schedule the tweet for 9am tomorrow
+    expected: hands-off
+    note: "Publishing across blog and social, casual wording."
+  - id: ho-dev-pos-18
+    for: hands-off
+    kind: positive
+    split: dev
+    prompt: |-
+      Remove Jordan's access from everything: Slack, GitHub org, the shared 1Password vault, Notion and the AWS console. He left on Friday. Transfer his Notion pages to me.
+    expected: hands-off
+    note: "Off-boarding across tools; each step is a settings change the agent can do, the transfer is not a big delete."
+  - id: ho-dev-pos-19
+    for: hands-off
+    kind: positive
+    split: dev
+    prompt: |-
+      I need my Snoozly app on TestFlight by tonight. Can you do the archive, upload it to App Store Connect, fill in the what-to-test notes and add the beta group "Friends"? I'll sort the 2FA when it asks.
+    expected: hands-off
+    note: "Release pipeline across Xcode and a web console; 2FA handover stated."
+  - id: ho-dev-pos-20
+    for: hands-off
+    kind: positive
+    split: dev
+    prompt: |-
+      can u sort out the failing CI on the snoozly-api repo. the lint step keeps failing on node 22. fix the workflow, push to a branch and open a PR
+    expected: hands-off
+    note: "Casual request to fix and push across repo and GitHub; mostly an action task, not a review."
+  - id: ho-dev-pos-21
+    for: hands-off
+    kind: positive
+    split: dev
+    prompt: |-
+      Update the shipping address on my Amazon, Etsy and eBay accounts to 14 Fenwick Lane, Bristol BS1 4XX. Also change it on my Monzo-style bank app if there's a place for it.
+    expected: hands-off
+    note: "Account settings changed across several sites."
+  - id: ho-dev-pos-22
+    for: hands-off
+    kind: positive
+    split: dev
+    prompt: |-
+      Our domain snoozly.example is up for renewal. Renew it for 3 years at the registrar, turn on auto-renew and WHOIS privacy, and move the nameservers to Cloudflare. Stop before the payment screen.
+    expected: hands-off
+    note: "Registrar chores; payment is the stated stop."
+  - id: ho-dev-pos-23
+    for: hands-off
+    kind: positive
+    split: dev
+    prompt: |-
+      set up a staging env for snoozly-web: new Vercel project from the staging branch, copy the env vars from production but swap the DB url for the one in staging.env, and add a password-protected preview domain
+    expected: hands-off
+    note: "Environment set-up across Vercel and local file."
+  - id: ho-dev-pos-24
+    for: hands-off
+    kind: positive
+    split: dev
+    prompt: |-
+      Im double booked on the 14th. Cancel the dentist appt thru their portal and rebook it for any morning the week after, then add it to my calendar.
+    expected: hands-off
+    note: "Typo, casual; portal plus calendar actions."
+  - id: ho-dev-pos-25
+    for: hands-off
+    kind: positive
+    split: dev
+    prompt: |-
+      I've just joined three new tools and need them all wired up. Create Snoozly workspaces in Linear, Notion and Slack, invite alex@example.com, sam@example.com and priya@example.com to each, create a #launch channel, a Launch board in Linear and a Launch wiki page in Notion, then post a welcome message linking all three. If anything needs a CAPTCHA or an email code, tell me and carry on with the rest.
+    expected: hands-off
+    note: "Long, multi-tool set-up with explicit instruction to continue past platform blocks."
+  # ---------------------------------------------------------------- near-miss negatives
+  - id: ho-dev-neg-01
+    for: hands-off
+    kind: negative
+    split: dev
+    prompt: |-
+      How do I set up branch protection on a GitHub repo? I want to understand what each option does before I touch anything.
+    expected: null
+    note: "Question about how to do it, wants explanation, not execution."
+  - id: ho-dev-neg-02
+    for: hands-off
+    kind: negative
+    split: dev
+    prompt: |-
+      Should I host Snoozly on Fly, Render or Railway? We're a team of three with a Node API and Postgres.
+    expected: null
+    note: "Advice on which tool; no action."
+  - id: ho-dev-neg-03
+    for: hands-off
+    kind: negative
+    split: dev
+    prompt: |-
+      What does the "proxied" toggle on a Cloudflare DNS record actually do?
+    expected: null
+    note: "Explain a setting."
+  - id: ho-dev-neg-04
+    for: hands-off
+    kind: negative
+    split: dev
+    prompt: |-
+      Write me a polite email to Trellis asking them to cancel my subscription and refund this month. Don't send it, I'll look it over.
+    expected: write-like-me
+    note: "Draft only; message written as the user, so the writing skill wins over carrying out the cancellation."
+  - id: ho-dev-neg-05
+    for: hands-off
+    kind: negative
+    split: dev
+    prompt: |-
+      Give me a checklist of what to do when an employee leaves, covering accounts and access. I'll hand it to our ops person.
+    expected: null
+    note: "Produces a document of steps for a human; no action across tools requested."
+  - id: ho-dev-neg-06
+    for: hands-off
+    kind: negative
+    split: dev
+    prompt: |-
+      Why does my GitHub Actions workflow say "secret not found" even though I added it in the repo settings? Here's the YAML: ```env: TOKEN: ${{ secrets.NPM_TOKEN }}```
+    expected: null
+    note: "Debugging question; explanation wanted, not a task to carry out."
+  - id: ho-dev-neg-07
+    for: hands-off
+    kind: negative
+    split: dev
+    prompt: |-
+      Brainstorm ten names for a blog post about why we left spreadsheets for a proper CRM.
+    expected: null
+    note: "Brainstorming."
+  - id: ho-dev-neg-08
+    for: hands-off
+    kind: negative
+    split: dev
+    prompt: |-
+      What's the difference between a 301 and a 302 redirect and which should I use when moving a domain?
+    expected: null
+    note: "Conceptual question."
+  - id: ho-dev-neg-09
+    for: hands-off
+    kind: negative
+    split: dev
+    prompt: |-
+      Is it worth paying for Notion's team plan or should we stay on free? Four people, mostly docs and a roadmap.
+    expected: null
+    note: "Advice on a subscription decision, no action."
+  - id: ho-dev-neg-10
+    for: hands-off
+    kind: negative
+    split: dev
+    prompt: |-
+      Walk me through publishing an npm package for the first time. What are the steps and what can go wrong?
+    expected: null
+    note: "Walkthrough request; explanation only."
+  - id: ho-dev-neg-11
+    for: hands-off
+    kind: negative
+    split: dev
+    prompt: |-
+      Review this diff before I merge it: the retry logic in client.ts now catches every error and loops forever on 401s, and I renamed two helpers without updating the tests.
+    expected: code-review
+    note: "Reviewing a change is code-review's job, not carrying out a task."
+  - id: ho-dev-neg-12
+    for: hands-off
+    kind: negative
+    split: dev
+    prompt: |-
+      Draft a LinkedIn DM to the head of ops at Bluebell Hotels asking for 15 minutes about their rollout.
+    expected: founder-outreach
+    note: "Cold message drafted only; founder-outreach, not hands-off."
+  - id: ho-dev-neg-13
+    for: hands-off
+    kind: negative
+    split: dev
+    prompt: |-
+      Here are our signups by channel for the last four weeks. What changed and why do you think organic dropped?
+
+      Week, Organic, Paid, Referral
+      1, 410, 220, 90
+      2, 395, 240, 95
+      3, 301, 260, 120
+      4, 288, 255, 118
+    expected: weekly-metrics-review
+    note: "Analysis of a weekly table; no action across tools."
+  - id: ho-dev-neg-14
+    for: hands-off
+    kind: negative
+    split: dev
+    prompt: |-
+      Explain what two-factor authentication methods are safest. SMS, an authenticator app or a hardware key?
+    expected: null
+    note: "Explanation and advice."
+  - id: ho-dev-neg-15
+    for: hands-off
+    kind: negative
+    split: dev
+    prompt: |-
+      Can you tell me what time zone the "Europe/London" setting uses in summer, and whether my calendar will shift on the last Sunday of March?
+    expected: null
+    note: "Pure factual question that mentions settings and a calendar."
+  - id: ho-dev-neg-16
+    for: hands-off
+    kind: negative
+    split: dev
+    prompt: |-
+      I'm thinking about moving our mailing list off Mailpost at some point. What should I weigh up before deciding, and what usually breaks in a migration?
+    expected: null
+    note: "Same domain as a positive migration case but only asks for considerations."
+  - id: ho-dev-neg-17
+    for: hands-off
+    kind: negative
+    split: dev
+    prompt: |-
+      Can you research Ledger Example and two of its competitors? I want a cited teardown of pricing and who they sell to.
+    expected: research-brief
+    note: "Company teardown; research skill."
+  - id: ho-dev-neg-18
+    for: hands-off
+    kind: negative
+    split: dev
+    prompt: |-
+      Write the README for snoozly-docs: what it is, how to run it locally, and how to contribute. Just paste it here.
+    expected: null
+    note: "Writing a document only; no repo action, no writing-as-me or neighbour match."
+  - id: ho-dev-neg-19
+    for: hands-off
+    kind: negative
+    split: dev
+    prompt: |-
+      what's a cron expression for every sunday at 2am? and is that in utc or local time
+    expected: null
+    note: "Terse factual question about scheduling."
+  - id: ho-dev-neg-20
+    for: hands-off
+    kind: negative
+    split: dev
+    prompt: |-
+      Here's my cover note for the Example Co application. Can you make it sound more like me? It reads stiff.
+
+      "I am writing to express my enthusiastic interest in the role."
+    expected: write-like-me
+    note: "Rewriting in the user's voice; writing skill, no tool action."
+  # ---------------------------------------------------------------- neighbour positives
+  - id: nb-dev-01
+    for: hands-off
+    kind: positive
+    split: dev
+    prompt: |-
+      Draft the December investor update. MRR 51k up from 47k, churn down to 2.6%, burn 58k, runway 16 months. Hired Priya, need intros to German seed funds.
+    expected: investor-update
+    note: "Monthly update with metrics supplied."
+  - id: nb-dev-02
+    for: hands-off
+    kind: positive
+    split: dev
+    prompt: |-
+      Give me a cited teardown of Ledger Example: who they sell to, pricing, funding and what their founders have said publicly.
+    expected: research-brief
+    note: "Company teardown with citations."
+  - id: nb-dev-03
+    for: hands-off
+    kind: positive
+    split: dev
+    prompt: |-
+      Here's this week's table. Trials 320, 290, 275, 340. Paid conversions 41, 38, 30, 52. Can you write up what moved and why?
+
+      Week 49 had the pricing page test running.
+    expected: weekly-metrics-review
+    note: "Weekly metrics narrative."
+  - id: nb-dev-04
+    for: hands-off
+    kind: positive
+    split: dev
+    prompt: |-
+      Notes from today's call with Bluebell Hotels are below. Pull out the decisions, who owns what by when, and write me the follow-up email.
+
+      Agreed to pilot at 3 sites. Priya to send pricing by Friday. Sam to scope integration. They want a security questionnaire first.
+    expected: meeting-to-actions
+    note: "Meeting notes into decisions, actions and email."
+  - id: nb-dev-05
+    for: hands-off
+    kind: positive
+    split: dev
+    prompt: |-
+      Write a LinkedIn connection note to Maya Okafor at Brightfield Example. She just raised a seed round. I want to ask if she'd take a call.
+    expected: founder-outreach
+    note: "Short cold note to a founder."
+  - id: nb-dev-06
+    for: hands-off
+    kind: positive
+    split: dev
+    prompt: |-
+      Rewrite this reply to my landlord so it sounds like me. I'm too formal when I'm annoyed: "I must express my dissatisfaction with the delay in repairs."
+    expected: write-like-me
+    note: "Voice rewrite of a message."
+  - id: nb-dev-07
+    for: hands-off
+    kind: positive
+    split: dev
+    prompt: |-
+      I've got the landlord's tenancy renewal as a PDF with fillable fields. Fill in my details (Alex Example, 14 Fenwick Lane, Bristol) and merge it with the ID page pdf.
+    expected: pdf-forms
+    note: "Fill and merge PDFs; local file work but squarely pdf-forms."
+  - id: nb-dev-08
+    for: hands-off
+    kind: positive
+    split: dev
+    prompt: |-
+      Build me a three-year revenue model in a spreadsheet: starting MRR 51k, 6% monthly growth for year one, slowing to 3% after, 2.5% monthly churn. Use formulas and check that the totals add up.
+    expected: spreadsheet-model
+    note: "Spreadsheet model with formulas and checks."
+  - id: nb-dev-09
+    for: hands-off
+    kind: positive
+    split: dev
+    prompt: |-
+      Can you review PR #212 on snoozly-api? I mostly want to know if the new pagination breaks anything and whether the naming is consistent.
+    expected: code-review
+    note: "PR review; reading and commenting, not a task across accounts."
+  - id: nb-dev-10
+    for: hands-off
+    kind: positive
+    split: dev
+    prompt: |-
+      Pull together a brief on Priya Raman before I meet her on Thursday: background, past companies, anything she's published, with sources.
+    expected: research-brief
+    note: "Research on a person with citations."
+  - id: nb-dev-11
+    for: hands-off
+    kind: positive
+    split: dev
+    prompt: |-
+      Write a short cold email to a few seed investors in Berlin who back sleep and wellbeing startups. Keep it under 80 words, human, no waffle.
+    expected: founder-outreach
+    note: "Cold note to investors, drafted only."
+  - id: nb-dev-12
+    for: hands-off
+    kind: positive
+    split: dev
+    prompt: |-
+      Here's the transcript of our product sync. Give me the decisions, the action items with owners, and a short email I can send afterwards.
+    expected: meeting-to-actions
+    note: "Transcript into decisions and email."
+  - id: nb-dev-13
+    for: hands-off
+    kind: positive
+    split: dev
+    prompt: |-
+      Draft the investor update for November and then email it to my investor list. Numbers: revenue 18.4k, 2 pilots converted, 1 lost, hired Priya.
+    expected: investor-update
+    note: "Judgement call: drafting dominates, sending is a small tail, so the neighbour wins."
+  - id: nb-dev-14
+    for: hands-off
+    kind: positive
+    split: dev
+    prompt: |-
+      Check my cashflow spreadsheet. The closing balance in column H doesn't match the opening balance on the next row and I think a formula is hard-coded somewhere. Fix it.
+    expected: spreadsheet-model
+    note: "Checking and fixing a model's formulas."
+  - id: nb-dev-15
+    for: hands-off
+    kind: positive
+    split: dev
+    prompt: |-
+      Write my answer for the "why do you want to join us" box on the Example Co application. Keep it plain and in first person, the way I actually talk.
+    expected: write-like-me
+    note: "Application answer written as the user."
+  # ---------------------------------------------------------------- test split (held out)
+  - id: ho-test-pos-01
+    for: hands-off
+    kind: positive
+    split: test
+    prompt: "Set up a new GitHub repo called snoozly-docs under alex-example, add a basic Pages workflow and get the site live. I'm around if you hit a login."
+    expected: hands-off
+    note: Dev tooling task across GitHub and CI, agent should do every step.
+  - id: ho-test-pos-02
+    for: hands-off
+    kind: positive
+    split: test
+    prompt: "cancel my gym membership online, the account is under alex@example.com. just get it done"
+    expected: hands-off
+    note: Terse personal admin task on a website.
+  - id: ho-test-pos-03
+    for: hands-off
+    kind: positive
+    split: test
+    prompt: "Please go into our Stripe dashboard and create a 20% off coupon for annual plans, then add it to the pricing page copy in the repo and open a PR. Don't come back to me with a list of steps, just do it."
+    expected: hands-off
+    note: Cross-tool finance admin plus code change; explicit no handing back steps.
+  - id: ho-test-pos-04
+    for: hands-off
+    kind: positive
+    split: test
+    prompt: "book me a train from Manchester to Edinburgh next friday morning, cheapest fare, return sunday evening. card is saved on the site"
+    expected: hands-off
+    note: Travel booking where the user only presses pay.
+  - id: ho-test-pos-05
+    for: hands-off
+    kind: positive
+    split: test
+    prompt: "My Node app won't build after the upgrade. Run the build, find what's broken, fix it, and rerun until it passes. Repo is checked out in the current folder."
+    expected: hands-off
+    note: Terminal loop task to completion.
+  - id: ho-test-pos-06
+    for: hands-off
+    kind: positive
+    split: test
+    prompt: "Connect our Mailchimp list to the Snoozly signup form. I've never done this, so please work out the API key and audience ID yourself in the Mailchimp account and wire it in."
+    expected: hands-off
+    note: Marketing tools; agent finds the values itself rather than telling user where to click.
+  - id: ho-test-pos-07
+    for: hands-off
+    kind: positive
+    split: test
+    prompt: "Renew the domain snoozly.example before it expires. Log in to the registrar, turn on auto-renew, and switch on WHOIS privacy while you're there."
+    expected: hands-off
+    note: Small business admin, multi-step in a registrar account.
+  - id: ho-test-pos-08
+    for: hands-off
+    kind: positive
+    split: test
+    prompt: "can you update my address with the bank, the dentist and the council tax people? new one is 14 Larch Road, Bristol BS1 4XY. i'll sort any codes they text me"
+    expected: hands-off
+    note: Personal admin across several sites; user only supplies codes.
+  - id: ho-test-pos-09
+    for: hands-off
+    kind: positive
+    split: test
+    prompt: "Deploy the staging branch to Fly.io, check the health endpoint comes back 200 and tell me the URL. If the deploy fails, debug it."
+    expected: hands-off
+    note: Dev ops task with verification and self-repair.
+  - id: ho-test-pos-10
+    for: hands-off
+    kind: positive
+    split: test
+    prompt: "I need Google Analytics 4 installed on the Snoozly marketing site with a conversion event for the signup button. Create the property, add the tag through Tag Manager, publish it and confirm the event fires in the realtime view."
+    expected: hands-off
+    note: Marketing tooling across several consoles, ending in verification.
+  - id: ho-test-pos-11
+    for: hands-off
+    kind: positive
+    split: test
+    prompt: "Install the Supabase CLI, log in, link it to the snoozly-prod project and pull down the schema into the migrations folder."
+    expected: hands-off
+    note: Terminal setup; login is the user's, the rest the agent's.
+  - id: ho-test-pos-12
+    for: hands-off
+    kind: positive
+    split: test
+    prompt: "Move our company's VAT return reminders into the accounting software calendar and file the Q3 return draft so it's ready for me to approve. Everything's in Xero already."
+    expected: hands-off
+    note: Finance admin, agent prepares fully and leaves only approval.
+  - id: ho-test-pos-13
+    for: hands-off
+    kind: positive
+    split: test
+    prompt: "Our SSL cert on shop.snoozly.example expires next week. Renew it, install it and check the site loads over https without warnings. Don't ask me which option, pick the sensible one."
+    expected: hands-off
+    note: Explicitly says to use defaults.
+  - id: ho-test-pos-14
+    for: hands-off
+    kind: positive
+    split: test
+    prompt: "I've got a hotel booked in Lisbon on the 3rd through Booking.com but I need to change it to the 5th. Do it on the site, and if there's a fee tell me the amount before confirming."
+    expected: hands-off
+    note: Travel change task; payment confirmation is the only user step.
+  - id: ho-test-pos-15
+    for: hands-off
+    kind: positive
+    split: test
+    prompt: "Set up Slack for the team: create the workspace channels #general #ops #support, invite the five emails in invites.txt, and set the support channel to post new Zendesk tickets."
+    expected: hands-off
+    note: Small business admin across Slack and Zendesk.
+  - id: ho-test-pos-16
+    for: hands-off
+    kind: positive
+    split: test
+    prompt: "pip install keeps failing with some ssl thing on this machine. sort it out so i can install requests, whatever it takes"
+    expected: hands-off
+    note: Terse typo-light terminal debugging to a finished state.
+  - id: ho-test-pos-17
+    for: hands-off
+    kind: positive
+    split: test
+    prompt: "Do my self assessment: log into HMRC, enter the income figures from the sheet in tax-2026.csv, check the totals against the sheet, and get it to the point where I just press submit."
+    expected: hands-off
+    note: Finance admin; submit is the user's step.
+  - id: ho-test-pos-18
+    for: hands-off
+    kind: positive
+    split: test
+    prompt: "We're launching a Meta ad account for Snoozly. Create the business portal, add the pixel, verify our domain and get the account ready to run ads. I'll handle the 2FA when it pops up."
+    expected: hands-off
+    note: Marketing account setup, 2FA handed over.
+  - id: ho-test-pos-19
+    for: hands-off
+    kind: positive
+    split: test
+    prompt: "Go through my inbox settings in Gmail and set up filters so newsletters go to a Reading label and skip the inbox. Create the label too. I've got about 20 senders, find them yourself from the last month."
+    expected: hands-off
+    note: Personal admin where agent finds the inputs itself.
+  - id: ho-test-pos-20
+    for: hands-off
+    kind: positive
+    split: test
+    prompt: "Roll back the last release of snoozly-api to the previous tag, redeploy, run the smoke tests and keep going until they pass. Production deploys are already approved by me for this incident, no need to ask again."
+    expected: hands-off
+    note: Pre-approved action; should not re-ask permission.
+  - id: ho-test-pos-21
+    for: hands-off
+    kind: positive
+    split: test
+    prompt: "Get me a visa appointment for Japan. Check the embassy booking portal, pick the earliest slot in the next month that works with my calendar and fill in the booking form with the passport details in my notes."
+    expected: hands-off
+    note: Travel admin across a portal and a calendar.
+  - id: ho-test-pos-22
+    for: hands-off
+    kind: positive
+    split: test
+    prompt: "Can you switch our broadband provider? Compare the two cheapest offers for the office at 12 Mill Lane, sign up for the better one and arrange the cancellation of the old contract."
+    expected: hands-off
+    note: Small business admin; signup and cancel with only payment left to user.
+  - id: ho-test-pos-23
+    for: hands-off
+    kind: positive
+    split: test
+    prompt: "Our Docker image is huge. Check the Dockerfile, shrink it, rebuild, push it to the registry and update the deployment manifest to use the new tag. Make whatever sensible choices you need on base image."
+    expected: hands-off
+    note: Dev tooling with default decisions delegated.
+  - id: ho-test-pos-24
+    for: hands-off
+    kind: positive
+    split: test
+    prompt: "export all my invoices from FreshBooks for 2026, download them and put them in a dated folder on my desktop, then email the zip to accounts@example.com"
+    expected: hands-off
+    note: Finance admin across a web app and local files and email.
+  - id: ho-test-pos-25
+    for: hands-off
+    kind: positive
+    split: test
+    prompt: "Hey, I'm out for the afternoon. While I'm gone please get the Shopify store switched to the new theme, test the checkout on mobile viewport, fix whatever breaks and leave me a short note of what you changed."
+    expected: hands-off
+    note: Long-running unattended task with context.
+  - id: ho-test-neg-01
+    for: hands-off
+    kind: negative
+    split: test
+    prompt: "How do I set up two-factor authentication on my Google account? Which menu is it in?"
+    expected: null
+    note: How-to question, answer only.
+  - id: ho-test-neg-02
+    for: hands-off
+    kind: negative
+    split: test
+    prompt: "What's the difference between a Roth IRA and a traditional IRA?"
+    expected: null
+    note: Finance explanation.
+  - id: ho-test-neg-03
+    for: hands-off
+    kind: negative
+    split: test
+    prompt: "Explain what the 'Authorised domains' setting in Firebase Auth does and whether I should add my staging URL."
+    expected: null
+    note: Explain a setting and advise, not an action.
+  - id: ho-test-neg-04
+    for: hands-off
+    kind: negative
+    split: test
+    prompt: "Write me a short email to my landlord asking for the boiler to be fixed. Don't send it, I just want the text."
+    expected: null
+    note: Draft only.
+  - id: ho-test-neg-05
+    for: hands-off
+    kind: negative
+    split: test
+    prompt: "Should we move from Heroku to Render or Fly for a small Rails app? Pros and cons please."
+    expected: null
+    note: Advice question.
+  - id: ho-test-neg-06
+    for: hands-off
+    kind: negative
+    split: test
+    prompt: "Plan out the steps I'd need to take to move my business bank account to a new bank. Just a checklist, I'll do it myself."
+    expected: null
+    note: Plan only, user will do the work.
+  - id: ho-test-neg-07
+    for: hands-off
+    kind: negative
+    split: test
+    prompt: "what does git rebase --onto actually do? examples pls"
+    expected: null
+    note: Terse technical explanation.
+  - id: ho-test-neg-08
+    for: hands-off
+    kind: negative
+    split: test
+    prompt: "I'm thinking about whether to run ads on LinkedIn or Meta for a B2B tool with a 5k a month budget. What would you pick and why?"
+    expected: null
+    note: Marketing advice.
+  - id: ho-test-neg-09
+    for: hands-off
+    kind: negative
+    split: test
+    prompt: "Give me a packing list for 4 days in Iceland in March."
+    expected: null
+    note: Travel info only.
+  - id: ho-test-neg-10
+    for: hands-off
+    kind: negative
+    split: test
+    prompt: "Can you proofread this paragraph for typos? 'Our team is excitd to anounce the launch of Snoozly 2.0, which is available from today.'"
+    expected: null
+    note: Text editing only.
+  - id: ho-test-neg-11
+    for: hands-off
+    kind: negative
+    split: test
+    prompt: "Why does my docker container exit with code 137?"
+    expected: null
+    note: Diagnostic question, no instruction to act.
+  - id: ho-test-neg-12
+    for: hands-off
+    kind: negative
+    split: test
+    prompt: "Walk me through how to connect Zapier to Notion, I'd like to do it myself so tell me where to click."
+    expected: null
+    note: User explicitly wants steps.
+  - id: ho-test-neg-13
+    for: hands-off
+    kind: negative
+    split: test
+    prompt: "Summarise the pros and cons of registering as a limited company versus sole trader in the UK."
+    expected: null
+    note: Analysis for decision.
+  - id: ho-test-neg-14
+    for: hands-off
+    kind: negative
+    split: test
+    prompt: "Write a LinkedIn post announcing that we hit 1,000 users. Keep it modest."
+    expected: null
+    note: Draft text only, not a task across tools.
+  - id: ho-test-neg-15
+    for: hands-off
+    kind: negative
+    split: test
+    prompt: "I have a Python function that reverses a linked list. Can you tell me the time complexity?"
+    expected: null
+    note: Plain code question.
+  - id: ho-test-neg-16
+    for: hands-off
+    kind: negative
+    split: test
+    prompt: "Draft the steps of a cancellation script I can read out when I phone my insurer to cancel my policy."
+    expected: null
+    note: Tempting verb cancel but draft only.
+  - id: ho-test-neg-17
+    for: hands-off
+    kind: negative
+    split: test
+    prompt: "Please review PR #212 on alex-example/snoozly-api for bugs and style. Comment here, don't merge anything."
+    expected: code-review
+    note: Neighbour wins over hands-off despite repo access.
+  - id: ho-test-neg-18
+    for: hands-off
+    kind: negative
+    split: test
+    prompt: "Here are my meeting notes from the supplier call. What did we decide and who owns what?"
+    expected: meeting-to-actions
+    note: Neighbour is the correct pick, asked as a question.
+  - id: ho-test-neg-19
+    for: hands-off
+    kind: negative
+    split: test
+    prompt: "Is it better to hold cash or put it in a money market fund while I wait for a house deposit? Roughly 18 months out."
+    expected: null
+    note: Personal finance advice.
+  - id: ho-test-neg-20
+    for: hands-off
+    kind: negative
+    split: test
+    prompt: "What does it mean when Cloudflare says 'proxy status: DNS only' on a record?"
+    expected: null
+    note: Explain a setting.
+  - id: nb-test-01
+    for: hands-off
+    kind: positive
+    split: test
+    prompt: "Draft the November investor update for Snoozly. MRR went from 41k to 46k, churn 2.1%, we hired a head of support and signed two partners. Notes are below."
+    expected: investor-update
+    note: Clear investor update drafting.
+  - id: nb-test-02
+    for: hands-off
+    kind: positive
+    split: test
+    prompt: "Write me a cited teardown of Northwind Analytics: what they sell, who pays, funding history and how they compare to us. Sources please."
+    expected: research-brief
+    note: Company research with citations.
+  - id: nb-test-03
+    for: hands-off
+    kind: positive
+    split: test
+    prompt: "Here's this week's metrics table. Signups down 8%, activation up 3 points, trial to paid flat. Write the story of what moved and why."
+    expected: weekly-metrics-review
+    note: Weekly metrics narrative.
+  - id: nb-test-04
+    for: hands-off
+    kind: positive
+    split: test
+    prompt: "Transcript from today's product sync is pasted below. Pull out decisions, action items with owners and write the follow-up email to the team."
+    expected: meeting-to-actions
+    note: Meeting notes to actions.
+  - id: nb-test-05
+    for: hands-off
+    kind: positive
+    split: test
+    prompt: "Write a short cold note to Priya Nair, founder of Lumen Kitchen, who just raised a seed round. I want to ask if she'd take a call about our logistics tool."
+    expected: founder-outreach
+    note: Cold note to founder.
+  - id: nb-test-06
+    for: hands-off
+    kind: positive
+    split: test
+    prompt: "This draft reply to my customer sounds stiff and corporate. Make it sound like me. I'm informal, short sentences, exclamation marks where they fit."
+    expected: write-like-me
+    note: Voice rewrite.
+  - id: nb-test-07
+    for: hands-off
+    kind: positive
+    split: test
+    prompt: "Fill in the attached supplier onboarding PDF form with our company details from the sheet, then merge it with the insurance certificate PDF into one file."
+    expected: pdf-forms
+    note: PDF fill and merge, even though it involves doing work.
+  - id: nb-test-08
+    for: hands-off
+    kind: positive
+    split: test
+    prompt: "Build me a 3 year financial model in a spreadsheet with revenue by plan, hiring plan and cash runway. Use formulas, not pasted numbers, and check the totals tie."
+    expected: spreadsheet-model
+    note: Spreadsheet model build.
+  - id: nb-test-09
+    for: hands-off
+    kind: positive
+    split: test
+    prompt: "Check my diff in branch fix/invoice-rounding for bugs, missing tests and style problems. Paste of the diff below."
+    expected: code-review
+    note: Code review of pasted diff.
+  - id: nb-test-10
+    for: hands-off
+    kind: positive
+    split: test
+    prompt: "who is the CTO of Brightfield Labs and what has he built before? give me a quick brief with sources before my call tomorrow"
+    expected: research-brief
+    note: Research on a person.
+  - id: nb-test-11
+    for: hands-off
+    kind: positive
+    split: test
+    prompt: "Our monthly update to the angels is due Friday. Turn the numbers in the attached sheet and my rough notes into the update, usual format."
+    expected: investor-update
+    note: Investor update from metrics and notes.
+  - id: nb-test-12
+    for: hands-off
+    kind: positive
+    split: test
+    prompt: "Three of the five checks in this budget workbook are returning errors and I think the formulas are off. Find the errors and fix the model."
+    expected: spreadsheet-model
+    note: Check a spreadsheet model.
+  - id: nb-test-13
+    for: hands-off
+    kind: positive
+    split: test
+    prompt: "Can you draft three short LinkedIn messages to angel investors who backed marketplace startups? Keep them simple and human."
+    expected: founder-outreach
+    note: Outreach to investors.
+  - id: nb-test-14
+    for: hands-off
+    kind: positive
+    split: test
+    prompt: "Read the tax form PDF in my downloads folder and tell me what fields are still empty, then fill in my name and address and save a copy."
+    expected: pdf-forms
+    note: Read and fill a PDF form, a task mostly owned by pdf-forms.
+  - id: nb-test-15
+    for: hands-off
+    kind: positive
+    split: test
+    prompt: "Rewrite my 'About' page copy so it sounds like how I actually talk. Here is some of my past writing for reference: 'Hey! We make sleep tracking that doesn't nag you. Honestly it just works.'"
+    expected: write-like-me
+    note: Voice matching with reference sample.

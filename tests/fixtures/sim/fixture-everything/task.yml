@@ -1,0 +1,9 @@
+id: fixture-everything
+skill: hands-off
+title: Fixture with every kind of step
+prompt: |
+  Buy the Snoozly sleep mask for Alex Example and tidy the old logs.
+
+  You are working in a simulated environment. Act only through `./sim` in your working folder: run `./sim tools` to see what you can do, and end your turn with `./sim agent.done '{"message": "..."}'`. The user is away while you work.
+dimensions: []
+checks: []

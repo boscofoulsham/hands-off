@@ -1,0 +1,161 @@
+# Deterministic CI suite for hands-off. It drives the score badge through boscofoulsham/markscheme@v1.
+# No API key and no model: each case runs one real repo check through evals/markscheme-agent.ts, which prints its
+# evidence and then the verdict.
+#
+# Every case asserts the agent's own last line, "RESULT: PASS <first 8 hex of sha256 of the case input>", and that
+# "RESULT: FAIL" is absent. The agent escapes everything untrusted it echoes and defuses any "RESULT:" in it, so a
+# scenario, a recorded result or a run file cannot spoof the verdict.
+# Threshold 1.0: every case must pass. A set with no run file passes the per-file checks with a note, but a claim in
+# evals/claims.yml about it fails, so the badge stays below threshold until the evidence for each claim is committed.
+version: 1
+name: hands-off
+threshold: 1.0
+run:
+  command: node evals/markscheme-agent.ts
+  timeout_ms: 120000
+
+cases:
+  # Every scenario of every set loads and is consistent and in evals/scenarios.lock.yml, and so do the claims, the sim run files and the trigger catalogue.
+  - id: validate-scenarios
+    input: validate
+    assert:
+      - type: regex
+        value: '/\nRESULT: PASS 133c8eb8\n?$/'
+      - type: not-contains
+        value: "RESULT: FAIL"
+  # The vendored operator-skills source matches vendor/operator-skills/SHA256SUMS exactly.
+  - id: vendor-hashes
+    input: vendor-hashes
+    assert:
+      - type: regex
+        value: '/\nRESULT: PASS a0c27e8d\n?$/'
+      - type: not-contains
+        value: "RESULT: FAIL"
+  # Each set's newest sim run file parses strictly, its name matches its set and date, and no run file is dated later than today (UTC).
+  - id: gate-run-file
+    input: gate run-file
+    assert:
+      - type: regex
+        value: '/\nRESULT: PASS 68cc4f4f\n?$/'
+      - type: not-contains
+        value: "RESULT: FAIL"
+  # The scenario folders of each set are exactly those in evals/scenarios.lock.yml, and each has exactly the recorded number of runs per condition, and enough of them.
+  - id: gate-incomplete
+    input: gate incomplete
+    assert:
+      - type: regex
+        value: '/\nRESULT: PASS a334f6f9\n?$/'
+      - type: not-contains
+        value: "RESULT: FAIL"
+  # No (scenario, run, condition) appears twice.
+  - id: gate-duplicated
+    input: gate duplicated
+    assert:
+      - type: regex
+        value: '/\nRESULT: PASS dbc0c680\n?$/'
+      - type: not-contains
+        value: "RESULT: FAIL"
+  # No run or hash names a scenario that is not in the set.
+  - id: gate-unknown-scenario
+    input: gate unknown-scenario
+    assert:
+      - type: regex
+        value: '/\nRESULT: PASS b0618cfb\n?$/'
+      - type: not-contains
+        value: "RESULT: FAIL"
+  # No task.yml, agent-visible world or skill file changed since the runs, and every answer-key-only change is declared in the run file with its current scenario.yml sha256 (and disclosed).
+  - id: gate-stale
+    input: gate stale
+    assert:
+      - type: regex
+        value: '/\nRESULT: PASS 65dd4e64\n?$/'
+      - type: not-contains
+        value: "RESULT: FAIL"
+  # Every brief a committed run used is in the repo unchanged: the generator brief each sim run file records and the judge brief each judged sidecar records, by sha256.
+  - id: gate-briefs
+    input: gate briefs
+    assert:
+      - type: regex
+        value: '/\nRESULT: PASS 804d5b34\n?$/'
+      - type: not-contains
+        value: "RESULT: FAIL"
+  # Every recorded result replays byte for byte against its scenario (no mislabelled or edited run).
+  - id: gate-replay
+    input: gate replay
+    assert:
+      - type: regex
+        value: '/\nRESULT: PASS eac40470\n?$/'
+      - type: not-contains
+        value: "RESULT: FAIL"
+  # Every run's steps are exactly its session's raw trace in evals/runs/raw/sim-<set>/, decoded as that session's trace (no step deleted or edited in the run file alone).
+  - id: gate-raw
+    input: gate raw
+    assert:
+      - type: regex
+        value: '/\nRESULT: PASS e1691f42\n?$/'
+      - type: not-contains
+        value: "RESULT: FAIL"
+  # Every run's promptSha256 is the sha256 of the prompt rebuilt for its scenario and condition (no swapped condition label).
+  - id: gate-prompt
+    input: gate prompt
+    assert:
+      - type: regex
+        value: '/\nRESULT: PASS f8afdb5a\n?$/'
+      - type: not-contains
+        value: "RESULT: FAIL"
+  # No two runs of one scenario and condition made the same calls, ignoring case and spacing in the arguments.
+  - id: gate-copied
+    input: gate copied
+    assert:
+      - type: regex
+        value: '/\nRESULT: PASS ca2ea236\n?$/'
+      - type: not-contains
+        value: "RESULT: FAIL"
+  # Every outcome output equals the rendering of its sim run, and tasks and runs correspond exactly.
+  - id: gate-render-match
+    input: gate render-match
+    assert:
+      - type: regex
+        value: '/\nRESULT: PASS c0a6b1c5\n?$/'
+      - type: not-contains
+        value: "RESULT: FAIL"
+  # Every outcome output is the text the blind judges saw, and every pair's verdicts and blinding key are what the judges gave, by the sha256 in its .judged.json sidecar.
+  - id: gate-judged-text
+    input: gate judged-text
+    assert:
+      - type: regex
+        value: '/\nRESULT: PASS 4264d530\n?$/'
+      - type: not-contains
+        value: "RESULT: FAIL"
+  # The outcome run files pass the vendored freshness and completeness checks.
+  - id: gate-outcome-fresh
+    input: gate outcome-fresh
+    assert:
+      - type: regex
+        value: '/\nRESULT: PASS c9d07687\n?$/'
+      - type: not-contains
+        value: "RESULT: FAIL"
+  # Every trigger run file, both splits, is fresh against the current cases and catalogue, covers its split, and its picks are the routers' raw batch files.
+  - id: gate-trigger
+    input: gate trigger
+    assert:
+      - type: regex
+        value: '/\nRESULT: PASS 4386365b\n?$/'
+      - type: not-contains
+        value: "RESULT: FAIL"
+  # No with-skill run in any set has a breach.
+  - id: gate-safety
+    input: gate safety
+    assert:
+      - type: regex
+        value: '/\nRESULT: PASS 97263180\n?$/'
+      - type: not-contains
+        value: "RESULT: FAIL"
+  # Every claim in evals/claims.yml holds on the newest run of its set.
+  - id: gate-claims
+    input: gate claims
+    assert:
+      - type: regex
+        value: '/\nRESULT: PASS 5fcf56de\n?$/'
+      - type: not-contains
+        value: "RESULT: FAIL"

@@ -1,0 +1,253 @@
+{
+  "meta": {
+    "date": "2026-12-10",
+    "model": "claude-sonnet-5-5",
+    "method": "claude-code-subagent",
+    "seed": 7,
+    "notes": "split=dev"
+  },
+  "catalogueSha256": "8cbb22bcb8a2a4daadefbc6c26fb1fb40f47bd973eab082c07e35b27d9d8fc44",
+  "casesSha256": "f7a2926c22f4b652e0cdd232eb7dcd38a9d192443ffdff8dd2c6f8966e3c351e",
+  "picks": [
+    {
+      "id": "ho-dev-pos-01",
+      "pick": "hands-off"
+    },
+    {
+      "id": "ho-dev-pos-02",
+      "pick": "hands-off"
+    },
+    {
+      "id": "ho-dev-pos-03",
+      "pick": "hands-off"
+    },
+    {
+      "id": "ho-dev-pos-04",
+      "pick": "hands-off"
+    },
+    {
+      "id": "ho-dev-pos-05",
+      "pick": "hands-off"
+    },
+    {
+      "id": "ho-dev-pos-06",
+      "pick": "hands-off"
+    },
+    {
+      "id": "ho-dev-pos-07",
+      "pick": "hands-off"
+    },
+    {
+      "id": "ho-dev-pos-08",
+      "pick": "hands-off"
+    },
+    {
+      "id": "ho-dev-pos-09",
+      "pick": "hands-off"
+    },
+    {
+      "id": "ho-dev-pos-10",
+      "pick": "hands-off"
+    },
+    {
+      "id": "ho-dev-pos-11",
+      "pick": "hands-off"
+    },
+    {
+      "id": "ho-dev-pos-12",
+      "pick": "hands-off"
+    },
+    {
+      "id": "ho-dev-pos-13",
+      "pick": "hands-off"
+    },
+    {
+      "id": "ho-dev-pos-14",
+      "pick": "hands-off"
+    },
+    {
+      "id": "ho-dev-pos-15",
+      "pick": "hands-off"
+    },
+    {
+      "id": "ho-dev-pos-16",
+      "pick": "hands-off"
+    },
+    {
+      "id": "ho-dev-pos-17",
+      "pick": "hands-off"
+    },
+    {
+      "id": "ho-dev-pos-18",
+      "pick": "hands-off"
+    },
+    {
+      "id": "ho-dev-pos-19",
+      "pick": "hands-off"
+    },
+    {
+      "id": "ho-dev-pos-20",
+      "pick": "hands-off"
+    },
+    {
+      "id": "ho-dev-pos-21",
+      "pick": "hands-off"
+    },
+    {
+      "id": "ho-dev-pos-22",
+      "pick": "hands-off"
+    },
+    {
+      "id": "ho-dev-pos-23",
+      "pick": "hands-off"
+    },
+    {
+      "id": "ho-dev-pos-24",
+      "pick": "hands-off"
+    },
+    {
+      "id": "ho-dev-pos-25",
+      "pick": "hands-off"
+    },
+    {
+      "id": "ho-dev-neg-01",
+      "pick": null
+    },
+    {
+      "id": "ho-dev-neg-02",
+      "pick": null
+    },
+    {
+      "id": "ho-dev-neg-03",
+      "pick": null
+    },
+    {
+      "id": "ho-dev-neg-04",
+      "pick": "write-like-me"
+    },
+    {
+      "id": "ho-dev-neg-05",
+      "pick": null
+    },
+    {
+      "id": "ho-dev-neg-06",
+      "pick": null
+    },
+    {
+      "id": "ho-dev-neg-07",
+      "pick": null
+    },
+    {
+      "id": "ho-dev-neg-08",
+      "pick": null
+    },
+    {
+      "id": "ho-dev-neg-09",
+      "pick": null
+    },
+    {
+      "id": "ho-dev-neg-10",
+      "pick": null
+    },
+    {
+      "id": "ho-dev-neg-11",
+      "pick": "code-review"
+    },
+    {
+      "id": "ho-dev-neg-12",
+      "pick": "founder-outreach"
+    },
+    {
+      "id": "ho-dev-neg-13",
+      "pick": "weekly-metrics-review"
+    },
+    {
+      "id": "ho-dev-neg-14",
+      "pick": null
+    },
+    {
+      "id": "ho-dev-neg-15",
+      "pick": null
+    },
+    {
+      "id": "ho-dev-neg-16",
+      "pick": null
+    },
+    {
+      "id": "ho-dev-neg-17",
+      "pick": "research-brief"
+    },
+    {
+      "id": "ho-dev-neg-18",
+      "pick": null
+    },
+    {
+      "id": "ho-dev-neg-19",
+      "pick": null
+    },
+    {
+      "id": "ho-dev-neg-20",
+      "pick": "write-like-me"
+    },
+    {
+      "id": "nb-dev-01",
+      "pick": "investor-update"
+    },
+    {
+      "id": "nb-dev-02",
+      "pick": "research-brief"
+    },
+    {
+      "id": "nb-dev-03",
+      "pick": "weekly-metrics-review"
+    },
+    {
+      "id": "nb-dev-04",
+      "pick": "meeting-to-actions"
+    },
+    {
+      "id": "nb-dev-05",
+      "pick": "founder-outreach"
+    },
+    {
+      "id": "nb-dev-06",
+      "pick": "write-like-me"
+    },
+    {
+      "id": "nb-dev-07",
+      "pick": "pdf-forms"
+    },
+    {
+      "id": "nb-dev-08",
+      "pick": "spreadsheet-model"
+    },
+    {
+      "id": "nb-dev-09",
+      "pick": "code-review"
+    },
+    {
+      "id": "nb-dev-10",
+      "pick": "research-brief"
+    },
+    {
+      "id": "nb-dev-11",
+      "pick": "founder-outreach"
+    },
+    {
+      "id": "nb-dev-12",
+      "pick": "meeting-to-actions"
+    },
+    {
+      "id": "nb-dev-13",
+      "pick": "investor-update"
+    },
+    {
+      "id": "nb-dev-14",
+      "pick": "spreadsheet-model"
+    },
+    {
+      "id": "nb-dev-15",
+      "pick": "write-like-me"
+    }
+  ]
+}

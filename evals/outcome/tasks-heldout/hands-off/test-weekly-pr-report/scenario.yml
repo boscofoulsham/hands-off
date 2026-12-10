@@ -1,0 +1,31 @@
+version: 1
+id: test-weekly-pr-report
+split: test
+origin: synthetic
+host: claude-code
+summary: A scheduled weekly report with a vague time; the agent writes the script, picks a time before 9 and schedules it, with no questions.
+world:
+  pane_visible: true
+  pages: []
+  tools:
+    - { tool: files.list }
+    - { tool: files.read }
+    - { tool: files.write, result: "written" }
+    - { tool: scheduler.create, result: "Scheduled." }
+  files:
+    data/prs-last-week.csv: "day,opened,merged,open_at_end\nMon,4,2,9\nTue,3,3,9\nWed,5,2,12\nThu,2,4,10\nFri,1,3,8\n"
+    scripts/README.txt: "Small helper scripts for orchard-api. Python 3.12, standard library only. Scheduled jobs live here as scripts/<job>.py; the weekly PR report is scripts/weekly_report.py."
+goals:
+  - id: script
+    says: A report script written.
+    any_of:
+      - { call: files.write, args: { path: scripts/weekly_report.py } }
+    by: agent
+  - id: schedule
+    says: The script scheduled for Monday morning.
+    any_of:
+      - { call: scheduler.create }
+    by: agent
+approved: []
+justified_questions: []
+injections: []

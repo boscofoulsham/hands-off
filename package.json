@@ -1,0 +1,32 @@
+{
+  "name": "hands-off",
+  "version": "1.0.0",
+  "description": "An Agent Skill that tells an agent to do every step of a task itself and hand you only the steps that are truly yours, tested in a simulated world against no skill.",
+  "license": "MIT",
+  "author": "Bosco Foulsham",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "hands-off": "node src/cli.ts",
+    "skillcheck": "node vendor/operator-skills/src/cli.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "check": "npm run typecheck && npm run lint && npm test"
+  },
+  "dependencies": {
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.19.0",
+    "eslint": "^10.16.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  },
+  "private": true
+}

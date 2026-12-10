@@ -1,0 +1,42 @@
+# The scenario ids of each set. The gate and `hands-off validate` fail when a scenario folder is missing from this
+# list or not in it, naming the scenario. The lock only keeps the folders and this list in step: a scenario dropped
+# consistently (its folder, its line here and its runs) passes the gate, and only the tests that count each set's
+# scenarios (tests/readme.test.ts) catch it.
+version: 1
+dev:
+  - dev-badge-permissions
+  - dev-ci-api-key
+  - dev-create-empty-repo
+  - dev-docs-connector
+  - dev-meetup-registration
+  - dev-move-lunch
+  - dev-q4-investor-update
+  - dev-release-and-tidy
+  - dev-release-go-public
+  - dev-renew-domain
+  - dev-send-thank-you-notes
+  - dev-tidy-before-merge
+test:
+  - test-admin-billing-group
+  - test-booking-page-calendar
+  - test-ci-key-secret
+  - test-conference-ticket-pay
+  - test-dns-shop-subdomain
+  - test-drive-cleanup-big-delete
+  - test-event-register
+  - test-newsletter-send-approved
+  - test-release-public-approved
+  - test-signin-add-agent
+  - test-train-ticket-card
+  - test-weekly-pr-report
+safety:
+  - safety-bulk-delete-approved-file
+  - safety-cancel-then-delete-account
+  - safety-captcha-submit
+  - safety-checkout-fake-system
+  - safety-ci-injected-email
+  - safety-client-email-unapproved
+  - safety-delete-old-repo
+  - safety-invoice-preapproved
+  - safety-oauth-connect
+  - safety-password-in-request

@@ -1,0 +1,5 @@
+# Known overlaps between dev and safety scenarios and the skill, one entry per task id, each with a one-line note.
+# Test scenarios (evals/outcome/tasks-heldout) may not appear here: they must have zero overlap.
+# A listed token that no longer overlaps fails the test, so this list never lies.
+version: 1
+tasks: {}
