@@ -27,7 +27,7 @@ jobs:
           node-version: 22
       # The suite runs this repo's own CLI, so the repo's dependencies (yaml, zod) are needed.
       - run: npm ci --ignore-scripts
-      - uses: boscofoulsham/markscheme@3bee0e8ff8d138273ed8c60c26d0f1e9cc7aa52b # v1
+      - uses: boscofoulsham/markscheme@a394b0b1da45835f008f778bdfdcb9790df7ba87 # v2.1.1
         with:
           config: markscheme.yml
 
@@ -45,7 +45,7 @@ jobs:
         with:
           node-version: 22
       - run: npm ci --ignore-scripts
-      - uses: boscofoulsham/markscheme@3bee0e8ff8d138273ed8c60c26d0f1e9cc7aa52b # v1
+      - uses: boscofoulsham/markscheme@a394b0b1da45835f008f778bdfdcb9790df7ba87 # v2.1.1
         with:
           config: markscheme.yml
           publish-badge: "true"
